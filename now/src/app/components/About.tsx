@@ -80,8 +80,8 @@ const journey = [
         blurb: "Built event systems and React interfaces that scaled student applications and team output.",
     },
     {
-        date: "Jun 2024 - Jul 2025",
-        title: "AI Intern · Akeshya Pvt Ltd",
+        date: "Present",
+        title: "Software & ServiceNow Intern · Akeshya Pvt Ltd",
         blurb: "Engineered RAG-driven workflows with HuggingFace + FAISS for faster retrieval and cleaner doc intelligence.",
     },
 ];

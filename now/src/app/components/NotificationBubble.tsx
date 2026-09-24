@@ -6,29 +6,41 @@ import { usePathname } from "next/navigation";
 import pixelMe from "../assets/imgs/pixel_me.png";
 import { AnimatePresence, motion } from "framer-motion";
 
+/* ------------------------------------------------------------------ *
+ * Frequency rules (deliberately quiet):
+ *  - never on the /easter world (it uses in-world feedback instead)
+ *  - at most one message every 90s, across the whole session
+ *  - at most a handful per session, and a message is never repeated
+ *  - one soft chime per browser session, quieter than before
+ * ------------------------------------------------------------------ */
+const MIN_GAP_MS = 90_000;
+const MAX_PER_SESSION = 4;
+const FIRST_DELAY_MS = 3_200;
+const SHOW_MS = 4_200;
+const SEEN_KEY = "notification-seen-v1";
+const LAST_KEY = "notification-last-shown";
+const COUNT_KEY = "notification-session-count";
+const CHIME_KEY = "notification-chime-shown";
+
 const pageMessages: Record<string, string[]> = {
     "/": [
         "Hello, Welcome !!",
         "Toggle the theme",
-        "There's a secret page, can you find it?"
+        "There's a secret page, can you find it?",
     ],
     "/about": [
         "Check out my GitHub stats below",
         "My experience section has details",
         "Scroll down for education info",
-        "What's that???",
-        "ServiceNow role please...",
     ],
     "/work": [
         "Click any card for full details",
         "Each project has its own page",
-        "Star ratings on projects module is under dev...",
         "Easter is waiting for you",
     ],
     "/contact": [
         "Drop me a message anytime",
         "Connect with me on socials",
-        "There's a secret page, did you find it?"
     ],
 };
 
@@ -38,41 +50,87 @@ const projectMessages = [
     "Hit Launch to try it live",
 ];
 
+function readSeen(): Set<string> {
+    try {
+        return new Set<string>(JSON.parse(localStorage.getItem(SEEN_KEY) ?? "[]"));
+    } catch {
+        return new Set();
+    }
+}
+
+function storeSeen(seen: Set<string>) {
+    try {
+        localStorage.setItem(SEEN_KEY, JSON.stringify(Array.from(seen)));
+    } catch {
+        /* private mode */
+    }
+}
+
+function sessionNumber(key: string) {
+    try {
+        return Number(sessionStorage.getItem(key) ?? "0");
+    } catch {
+        return 0;
+    }
+}
+
+function sessionSet(key: string, value: string) {
+    try {
+        sessionStorage.setItem(key, value);
+    } catch {
+        /* private mode */
+    }
+}
+
 export default function NotificationBubble() {
     const [show, setShow] = useState(false);
     const [message, setMessage] = useState("");
-    const [shown, setShown] = useState<Set<string>>(new Set());
     const pathname = usePathname();
 
     useEffect(() => {
-        // Reset on route change
-        const timeoutId = setTimeout(() => {
-            let msgs: string[];
+        if (typeof window === "undefined") return;
 
-            if (pathname.startsWith("/project/")) {
-                msgs = projectMessages;
-            } else {
-                msgs = pageMessages[pathname] || [];
+        // the easter world handles its own feedback: no toasts, ever
+        if (pathname.startsWith("/easter") || document.body.classList.contains("game-active")) {
+            setShow(false);
+            return;
+        }
+
+        setShow(false);
+
+        const now = Date.now();
+        const last = sessionNumber(LAST_KEY);
+        const count = sessionNumber(COUNT_KEY);
+        if (count >= MAX_PER_SESSION) return;
+        if (last > 0 && now - last < MIN_GAP_MS) return;
+
+        const seen = readSeen();
+        const msgs = pathname.startsWith("/project/") ? projectMessages : pageMessages[pathname] || [];
+        const unseen = msgs.filter((m) => !seen.has(m));
+        if (unseen.length === 0) return;
+
+        const pick = unseen[Math.floor(Math.random() * unseen.length)];
+        const timerId = window.setTimeout(() => {
+            setMessage(pick);
+            setShow(true);
+            sessionSet(LAST_KEY, String(Date.now()));
+            sessionSet(COUNT_KEY, String(count + 1));
+            const nextSeen = readSeen();
+            nextSeen.add(pick);
+            storeSeen(nextSeen);
+
+            // one quiet chime per session only
+            if (!sessionStorage.getItem(CHIME_KEY)) {
+                sessionSet(CHIME_KEY, "1");
+                const audio = new Audio("/music/notification-sound.mp3");
+                audio.volume = 0.16;
+                audio.play().catch(() => {});
             }
 
-            // Pick a message NOT yet shown
-            const unseen = msgs.filter((m) => !shown.has(m));
-            if (unseen.length === 0) return;
+            window.setTimeout(() => setShow(false), SHOW_MS);
+        }, FIRST_DELAY_MS);
 
-            const pick = unseen[Math.floor(Math.random() * unseen.length)];
-            setMessage(pick);
-            setShown((prev) => new Set(prev).add(pick));
-            setShow(true);
-
-            // Play notification sound
-            const audio = new Audio("/music/notification-sound.mp3");
-            audio.volume = 0.3;
-            audio.play().catch(() => {});
-
-            setTimeout(() => setShow(false), 4500);
-        }, 1800);
-
-        return () => clearTimeout(timeoutId);
+        return () => window.clearTimeout(timerId);
     }, [pathname]);
 
     return (
