@@ -2,7 +2,7 @@
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+import { faArrowRight, faCode, faEnvelope, faRocket, faUser } from "@fortawesome/free-solid-svg-icons";
 import { faLinkedinIn, faGithub, faXTwitter, faYoutube } from "@fortawesome/free-brands-svg-icons";
 
 interface MagneticButtonProps {
@@ -79,7 +79,7 @@ function MagneticButton({ children, className, href, target, rel, download }: Ma
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
       style={{ translateX: mouseX, translateY: mouseY }}
-      whileHover={{ scale: 1.05 }}
+      whileHover={{ scale: 1.04 }}
       whileTap={{ scale: 0.98 }}
       transition={{ duration: 0.2, ease: "easeOut" }}
       className={className}
@@ -91,162 +91,138 @@ function MagneticButton({ children, className, href, target, rel, download }: Ma
 
 export default function Hero() {
   const stats = [
-    { value: 10, suffix: "+", label: "Deployed Projects" },
-    { value: 2000, suffix: "+", label: "GitHub Contributions" },
-    { value: 26, suffix: "K+", label: "@LinkedIn" },
-    { value: 128, suffix: "", label: "LeetCode Solves" },
+    { value: 10, suffix: "+", label: "Deployed Projects", icon: faRocket },
+    { value: 2000, suffix: "+", label: "GitHub Contributions", icon: faGithub },
+    { value: 26, suffix: "K+", label: "@LinkedIn", icon: faLinkedinIn },
+    { value: 128, suffix: "", label: "LeetCode Solves", icon: faCode },
+  ];
+
+  const socials = [
+    { label: "Email", href: "mailto:alurubalakarthikeya@gmail.com", icon: faEnvelope },
+    { label: "LinkedIn", href: "https://linkedin.com/in/alurubalakarthikeya", icon: faLinkedinIn },
+    { label: "GitHub", href: "https://github.com/alurubalakarthikeya", icon: faGithub },
+    { label: "X", href: "https://x.com/abalakarthikeya", icon: faXTwitter },
+    { label: "YouTube", href: "https://youtube.com/@cartyk", icon: faYoutube },
   ];
 
   return (
-    <section id="hero" className="w-full relative flex items-center justify-center px-6 md:px-12 pt-28 pb-10 md:pt-14 md:py-14 min-h-[70vh] md:min-h-0 scroll-mt-28">
+    <section id="hero" className="relative w-full max-w-[76rem] mx-auto px-6 md:px-10 lg:px-12 scroll-mt-28">
 
-      {/* Floating Stats Widget - Left Side (Desktop) */}
-      <motion.div
-        initial={{ opacity: 0, x: -30 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-        className="hidden lg:block absolute left-1 -bottom-10 z-20"
-      >
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:items-start">
+
+        {/* Left column: intro copy + CTAs */}
         <motion.div
-          whileHover={{ scale: 1.01 }}
-          className="bg-white/5 backdrop-blur-xl scale-85 rounded-2xl border border-white/10 p-6 shadow-[0_12px_32px_rgba(16,185,129,0.12)] hover:shadow-[0_16px_40px_rgba(16,185,129,0.2)] transition-all duration-200"
-        >
-          <div className="grid grid-cols-2 gap-4">
-            {stats.map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.4 + index * 0.1, ease: "easeOut" }}
-                whileHover={{ scale: 1.05 }}
-                className="bg-[var(--site-card-bg-strong)]/50 rounded-xl p-3 border border-[var(--site-border)]/50 hover:border-[#10b981]/30 transition-all duration-200"
-              >
-                <motion.p
-                  initial={{ opacity: 0, y: 8, filter: "blur(2px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  transition={{ duration: 0.5, delay: 0.45 + index * 0.12, ease: "easeOut" }}
-                  className="text-2xl font-black text-[#10b981] leading-none tabular-nums"
-                >
-                  <CasinoNumber value={stat.value} suffix={stat.suffix} />
-                </motion.p>
-                <p className="text-[10px] tracking-[0.12em] uppercase font-bold text-[var(--text-secondary)] mt-1">{stat.label}</p>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-      </motion.div>
-
-      <div className="max-w-7xl w-full mx-auto flex flex-col items-center justify-center text-center relative z-10 min-h-[60vh] md:min-h-0">
-
-        {/* Massive Typography */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="max-w-4xl"
+          className="relative z-10 max-w-[36rem] text-left"
         >
-          <h2 className="text-5xl md:text-[4.8rem] font-extrabold font-headline tracking-tighter leading-[1.05] mb-5" style={{ color: 'var(--site-foreground)' }}>
-            Hi. I&apos;m Karthikeya<span className="font-doto text-4xl sm:text-5xl md:text-7xl font-extrabold rubber-spin-dot inline-flex items-center justify-center w-[1em] h-[1em] leading-none align-middle text-[#10b981]">+</span><br />
-            <span className="text-[#10b981] md:text-[#10b981] md:text-[2.9rem]">DevOps &amp; ServiceNow Developer</span>
-          </h2>
+          <p
+            className="text-[10px] md:text-[11px] font-bold uppercase tracking-[0.26em] md:tracking-[0.3em]"
+            style={{ color: 'var(--site-muted-strong)' }}
+          >
+            DevOps &amp; ServiceNow Developer
+          </p>
 
-          <p className="text-md md:text-xl font-body leading-relaxed mb-6 max-w-2xl mx-auto font-medium" style={{ color: 'var(--site-muted-strong)' }}>
+          <h1
+            className="mt-3 text-[2.2rem] leading-[1.04] sm:text-[3.15rem] md:text-[3.6rem] lg:text-[3.95rem] font-extrabold font-headline tracking-tighter"
+            style={{ color: 'var(--site-foreground)' }}
+          >
+            Hi. I&apos;m Karthikeya&nbsp;
+            <span className="rubber-spin-dot relative inline-block align-middle w-[0.8em] h-[0.8em] text-[#10b981]" aria-hidden="true">
+              <span className="absolute inset-0 flex items-center justify-center font-doto text-[0.82em] font-extrabold leading-none">+</span>
+            </span>
+          </h1>
+
+          <p className="mt-2 text-2xl sm:text-[1.7rem] md:text-[1.95rem] font-extrabold font-headline tracking-tight text-[#10b981]">
+            DevOps &amp; ServiceNow Developer
+          </p>
+
+          <p
+            className="mt-3 max-w-[30rem] text-sm md:text-base font-body leading-relaxed font-medium"
+            style={{ color: 'var(--site-muted-strong)' }}
+          >
             I turn ideas into production-ready applications through automation, thoughtful design, and modern development.
           </p>
 
-          <div className="md:hidden flex gap-5 justify-center mb-8">
-            <a
-              className="transition-colors hover:text-[#10b981]"
-              style={{ color: 'var(--site-muted)' }}
-              href="mailto:alurubalakarthikeya@gmail.com"
-              aria-label="Email"
-            >
-              <FontAwesomeIcon icon={faEnvelope} className="w-16 h-16" aria-hidden="true" />
-            </a>
-            <a
-              className="transition-colors hover:text-[#10b981]"
-              style={{ color: 'var(--site-muted)' }}
-              href="https://linkedin.com/in/alurubalakarthikeya"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-            >
-              <FontAwesomeIcon icon={faLinkedinIn} className="w-16 h-16" aria-hidden="true" />
-            </a>
-            <a
-              className="transition-colors hover:text-[#10b981]"
-              style={{ color: 'var(--site-muted)' }}
-              href="https://github.com/alurubalakarthikeya"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-            >
-              <FontAwesomeIcon icon={faGithub} className="w-16 h-16" aria-hidden="true" />
-            </a>
-            <a
-              className="transition-colors hover:text-[#10b981]"
-              style={{ color: 'var(--site-muted)' }}
-              href="https://x.com/abalakarthikeya"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="X"
-            >
-              <FontAwesomeIcon icon={faXTwitter} className="w-16 h-16" aria-hidden="true" />
-            </a>
-            <a
-              className="transition-colors hover:text-[#10b981]"
-              style={{ color: 'var(--site-muted)' }}
-              href="https://youtube.com/@cartyk"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="YouTube"
-            >
-              <FontAwesomeIcon icon={faYoutube} className="w-16 h-16" aria-hidden="true" />
-            </a>
-          </div>
-
-          <div className="relative flex flex-col sm:flex-row justify-center gap-6 items-center">
-            {/* ServiceNow-styled Mega Button */}
+          <div className="mt-6 flex flex-wrap items-center gap-3 md:gap-4">
             <MagneticButton
               href="/work"
-              className="group relative bg-[#10b981]/90 backdrop-blur-md text-white px-8 py-4 md:px-10 md:py-4 rounded-full font-headline font-bold text-base md:text-lg shadow-[0_6px_0_#059669] hover:shadow-[0_10px_0_#059669] active:shadow-none transition-all duration-200 border border-[#10b981]/45 overflow-hidden"
+              className="group relative inline-flex items-center gap-2.5 bg-[#10b981] text-white px-7 py-3.5 md:px-8 md:py-4 rounded-full font-headline font-bold text-sm md:text-base shadow-[0_6px_0_#059669] hover:shadow-[0_9px_0_#059669] active:translate-y-0.5 active:shadow-none transition-all duration-200 border border-[#10b981]/45 overflow-hidden"
             >
               <span className="relative z-10">Explore Work</span>
+              <FontAwesomeIcon icon={faArrowRight} className="relative z-10 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               <motion.span
                 className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full"
                 whileHover={{ x: "200%" }}
                 transition={{ duration: 0.5, ease: "easeInOut" }}
               />
             </MagneticButton>
+
+            <MagneticButton
+              href="/about"
+              className="group inline-flex items-center gap-2.5 bg-[var(--site-surface)] backdrop-blur-xl px-7 py-3.5 md:px-8 md:py-4 rounded-full font-headline font-bold text-sm md:text-base border border-[var(--site-border-strong)] shadow-[0_5px_0_rgba(6,95,70,0.10)] hover:shadow-[0_8px_0_rgba(6,95,70,0.10)] active:translate-y-0.5 active:shadow-none transition-all duration-200"
+            >
+              <FontAwesomeIcon icon={faUser} className="h-3.5 w-3.5 text-[var(--site-foreground)]" aria-hidden="true" />
+              <span style={{ color: 'var(--site-foreground)' }}>About Me</span>
+            </MagneticButton>
           </div>
 
-          {/* Mobile Stats Widget */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5, ease: "easeOut" }}
-            className="md:hidden mt-8"
-          >
-            <div className="bg-[var(--site-card-bg)]/80 backdrop-blur-xl rounded-2xl border border-[var(--site-border)] p-4 shadow-[0_8px_24px_rgba(16,185,129,0.1)]">
-              <div className="grid grid-cols-2 gap-3">
-                {stats.map((stat, index) => (
-                  <motion.div
-                    key={stat.label}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.4, delay: 0.6 + index * 0.08, ease: "easeOut" }}
-                    className="bg-[var(--site-card-bg-strong)]/60 rounded-xl p-3 border border-[var(--site-border)]/50"
-                  >
-                    <p className="text-xl font-black text-[#10b981] leading-none">{stat.value}{stat.suffix}</p>
-                    <p className="text-[9px] tracking-[0.1em] uppercase font-bold text-[var(--text-secondary)] mt-1">{stat.label}</p>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
+          {/* Social links stay reachable on small screens (the footer cards are desktop only) */}
+          <div className="md:hidden flex items-center gap-5 mt-6">
+            {socials.map((social) => (
+              <a
+                key={social.label}
+                className="transition-colors hover:text-[#10b981]"
+                style={{ color: 'var(--site-muted)' }}
+                href={social.href}
+                target={social.href.startsWith("mailto:") ? undefined : "_blank"}
+                rel={social.href.startsWith("mailto:") ? undefined : "noreferrer"}
+                aria-label={social.label}
+              >
+                <FontAwesomeIcon icon={social.icon} className="w-5 h-5" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
         </motion.div>
+
+        {/* Right column: reserved for the pixel-art mountain that sits behind the hero */}
+        <div className="hidden lg:block" aria-hidden="true" />
       </div>
 
+      {/* Statistics row */}
+      <motion.div
+        initial={{ opacity: 0, y: 22 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.22, ease: "easeOut" }}
+        className="relative z-10 mt-7 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4"
+      >
+        {stats.map((stat, index) => (
+          <motion.div
+            key={stat.label}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.3 + index * 0.07, ease: "easeOut" }}
+            whileHover={{ y: -2 }}
+            className="flex items-center gap-3 md:gap-4 rounded-[1.25rem] border border-[var(--site-border)] bg-[var(--site-surface)] backdrop-blur-xl px-4 py-3 md:px-5 md:py-3.5 shadow-[0_6px_20px_rgba(6,95,70,0.05)] transition-colors hover:border-[#10b981]/35"
+          >
+            <FontAwesomeIcon
+              icon={stat.icon}
+              className="h-5 w-5 md:h-6 md:w-6 shrink-0"
+              style={{ color: 'var(--site-foreground)' }}
+              aria-hidden="true"
+            />
+            <div className="min-w-0">
+              <p className="text-xl md:text-[1.6rem] font-extrabold leading-none" style={{ color: 'var(--site-foreground)' }}>
+                <CasinoNumber value={stat.value} suffix={stat.suffix} />
+              </p>
+              <p className="mt-1 text-[8.5px] md:text-[10px] tracking-[0.1em] uppercase font-bold leading-tight" style={{ color: 'var(--site-muted)' }}>
+                {stat.label}
+              </p>
+            </div>
+          </motion.div>
+        ))}
+      </motion.div>
     </section>
   );
 }

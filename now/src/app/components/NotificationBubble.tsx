@@ -8,7 +8,6 @@ import { AnimatePresence, motion } from "framer-motion";
 
 /* ------------------------------------------------------------------ *
  * Frequency rules (deliberately quiet):
- *  - never on the /easter world (it uses in-world feedback instead)
  *  - at most one message every 90s, across the whole session
  *  - at most a handful per session, and a message is never repeated
  *  - one soft chime per browser session, quieter than before
@@ -26,7 +25,6 @@ const pageMessages: Record<string, string[]> = {
     "/": [
         "Hello, Welcome !!",
         "Toggle the theme",
-        "There's a secret page, can you find it?",
     ],
     "/about": [
         "Check out my GitHub stats below",
@@ -36,7 +34,6 @@ const pageMessages: Record<string, string[]> = {
     "/work": [
         "Click any card for full details",
         "Each project has its own page",
-        "Easter is waiting for you",
     ],
     "/contact": [
         "Drop me a message anytime",
@@ -89,12 +86,6 @@ export default function NotificationBubble() {
 
     useEffect(() => {
         if (typeof window === "undefined") return;
-
-        // the easter world handles its own feedback: no toasts, ever
-        if (pathname.startsWith("/easter") || document.body.classList.contains("game-active")) {
-            setShow(false);
-            return;
-        }
 
         setShow(false);
 

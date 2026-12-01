@@ -295,7 +295,7 @@ export default function ProjectPage({ params }: { params: Promise<{ id: string }
                 </Link>
             </motion.nav>
 
-            <main className="relative z-10 px-4 md:px-8 pb-24 max-w-6xl mx-auto">
+            <main className="page-scale relative z-10 px-4 md:px-8 pb-24 max-w-6xl mx-auto">
 
                 {/* ── Hero Section ── */}
                 <motion.section

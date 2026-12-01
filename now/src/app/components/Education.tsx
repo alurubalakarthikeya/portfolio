@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 export default function Education() {
     return (
-        <section className="px-6 md:px-12 w-full max-w-7xl mx-auto">
+        <section className="px-6 md:px-12 w-full max-w-[68rem] mx-auto">
             <div className="text-center mb-16">
                 <h2 className="text-5xl md:text-6xl font-extrabold font-headline text-slate-105 mb-6">
                     Pathways.

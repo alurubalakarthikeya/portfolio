@@ -103,7 +103,7 @@ export default function Contact() {
 
     return (
         <section className="relative w-full min-h-screen flex items-center py-20 md:py-24 lg:py-16 overflow-hidden" id="contact">
-            <div className="px-6 md:px-12 w-full max-w-7xl mx-auto">
+            <div className="px-6 md:px-12 w-full max-w-[68rem] mx-auto">
                 <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-8 items-center">
                     <motion.div
                         initial={{ opacity: 0, x: -22 }}
