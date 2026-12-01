@@ -129,12 +129,6 @@ const searchIndex: SearchEntry[] = [
     href: "/contact#contact",
     keywords: ["alurubalakarthikeya", "gmail", "alurubalakarthikeya@gmail.com", "primary channel"],
   },
-  {
-    label: "Easter Egg",
-    context: "A hidden page with non-work favorites and personality bits",
-    href: "/easter",
-    keywords: ["personal", "easter egg", "favorites", "hobbies", "mbti", "movies", "songs"],
-  },
 ];
 
 function tokenize(value: string): string[] {

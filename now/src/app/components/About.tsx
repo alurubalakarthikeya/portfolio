@@ -80,8 +80,8 @@ const journey = [
         blurb: "Built event systems and React interfaces that scaled student applications and team output.",
     },
     {
-        date: "Jun 2024 - Jul 2025",
-        title: "AI Intern · Akeshya Pvt Ltd",
+        date: "Present",
+        title: "Software & ServiceNow Intern · Akeshya Pvt Ltd",
         blurb: "Engineered RAG-driven workflows with HuggingFace + FAISS for faster retrieval and cleaner doc intelligence.",
     },
 ];
@@ -186,7 +186,7 @@ export default function About() {
 
     return (
         <section id="about" className="relative w-full min-h-screen pb-10 overflow-hidden">
-            <div className="relative px-6 md:px-12 w-full max-w-7xl mx-auto">
+            <div className="relative px-6 md:px-12 w-full max-w-[68rem] mx-auto">
 
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
@@ -330,7 +330,9 @@ export default function About() {
                     </div>
                 </motion.section>
 
-                <div className="relative left-1/2 right-1/2 -mx-[50vw] w-screen overflow-hidden rounded-none border-y border-[var(--site-border)] bg-[var(--site-card-bg)] backdrop-blur-2xl shadow-[0_12px_32px_rgba(0,0,0,0.2)] mb-10">
+            </div>
+
+            <div className="w-full overflow-hidden border-y border-[var(--site-border)] bg-[var(--site-card-bg)] backdrop-blur-2xl shadow-[0_6px_18px_rgba(0,0,0,0.12)] mb-10">
                     <motion.div
                         className="flex gap-4 w-max py-4 px-6 md:px-12"
                         animate={reduceMotion ? undefined : { x: [0, -860] }}
@@ -345,8 +347,9 @@ export default function About() {
                             </span>
                         ))}
                     </motion.div>
-                </div>
+            </div>
 
+            <div className="relative px-6 md:px-12 w-full max-w-[68rem] mx-auto">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}

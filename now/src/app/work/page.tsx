@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
     return (
-        <main className="flex-1 flex flex-col pt-32 pb-40 min-h-screen">
+        <main className="page-scale flex-1 flex flex-col pt-32 pb-40 min-h-screen">
             <ProjectGrid />
         </main>
     );

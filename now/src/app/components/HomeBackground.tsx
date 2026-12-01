@@ -48,7 +48,9 @@ export default function HomeBackground({ quality = "default" }: HomeBackgroundPr
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const ctx = canvas.getContext("2d", { alpha: false });
+    // Transparent context: an unpainted or just-cleared canvas stays invisible
+    // instead of showing up as an opaque black block over the mint background.
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     const rootStyles = () => getComputedStyle(document.documentElement);
@@ -56,35 +58,39 @@ export default function HomeBackground({ quality = "default" }: HomeBackgroundPr
     let animationFrameId = 0;
     let width = 0;
     let height = 0;
+    let pixelRatio = 0;
 
     const pixelSize = quality === "lite" ? 22 : (window.innerWidth < 768 ? 12 : 19);
     const targetFps = quality === "lite" ? 24 : 35;
     const targetFrameMs = 1000 / targetFps;
 
-    // Track state to avoid global window re-evaluation
+    // Size the backing store from the canvas' own laid-out box (not the window)
+    // so the grid always covers the exact area it is displayed in, including
+    // fractional device-pixel ratios and panel/window resizes.
     const handleResize = () => {
-      const parent = canvas.parentElement;
-      if (!parent) return;
+      const rect = canvas.getBoundingClientRect();
+      const newWidth = Math.max(1, Math.round(rect.width || window.innerWidth));
+      const newHeight = Math.max(1, Math.round(rect.height || window.innerHeight));
+      const dpr = window.devicePixelRatio || 1;
 
-      const newWidth = window.innerWidth;
-      const newHeight = window.innerHeight;
-
-      if (width !== newWidth || height !== newHeight) {
-        width = newWidth;
-        height = newHeight;
-
-        // Scale with devicePixelRatio for sharpness
-        const dpr = window.devicePixelRatio || 1;
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        canvas.style.width = `${width}px`;
-        canvas.style.height = `${height}px`;
-        ctx.scale(dpr, dpr);
+      if (width === newWidth && height === newHeight && pixelRatio === dpr) {
+        return;
       }
+
+      width = newWidth;
+      height = newHeight;
+      pixelRatio = dpr;
+
+      // Scale with devicePixelRatio for sharpness
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
     handleResize();
     window.addEventListener("resize", handleResize, { passive: true });
+    const resizeObserver = new ResizeObserver(handleResize);
+    resizeObserver.observe(canvas.parentElement ?? canvas);
 
     const handleMouseMove = (e: MouseEvent) => {
       pointerRef.current.x = e.clientX;
@@ -197,6 +203,11 @@ export default function HomeBackground({ quality = "default" }: HomeBackgroundPr
         return;
       }
 
+      // Re-check the box every painted frame as well: resize events can be
+      // missed (panel/layout resizes), and a backing store that is out of sync
+      // would leave part of the background unpainted.
+      handleResize();
+
       const elapsed = now - lastPaintTime;
       if (elapsed < targetFrameMs) {
         return;
@@ -282,6 +293,7 @@ export default function HomeBackground({ quality = "default" }: HomeBackgroundPr
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      resizeObserver.disconnect();
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("mouseleave", handleMouseLeave);
@@ -290,33 +302,52 @@ export default function HomeBackground({ quality = "default" }: HomeBackgroundPr
 
   return (
     <div className="home-pixel-field absolute inset-0 overflow-hidden" aria-hidden="true">
-      {/* Background image */}
-      <div className="absolute inset-0 z-0">
-        {/* Mobile: bg-nobg.png */}
-        <Image
-          src={bgNoBgImage}
-          alt="Background"
-          fill
-          className="md:hidden object-contain object-[right_90%] scale-125"
-          priority
-          sizes="100vw"
-        />
-        {/* Desktop: bg-nobg.png with reduced size and pushed down */}
-        <div className="hidden md:block absolute inset-0 translate-x-[20%] translate-y-[20%]">
+      {/* Pixel canvas: the mint grid that owns the page background */}
+      <canvas ref={canvasRef} className="absolute inset-0 z-10 block w-full h-full opacity-60 border-none outline-none pointer-events-none" />
+      {/* Single mountain illustration (desk-bg), layered above the grid and
+          masked so its cut-off base fades into the background instead of
+          showing a hard image edge. The wrapper carries the image's own aspect
+          ratio, so the mask lines up with the artwork itself. */}
+      <div className="pointer-events-none absolute inset-0 z-20">
+        {/* Mobile: anchored lower so the hero copy stays readable */}
+        <div
+          className="md:hidden absolute right-0 top-[48%] w-[100%]"
+          style={{
+            aspectRatio: "1536 / 946",
+            maskImage: "linear-gradient(to bottom, #000 88%, rgba(0,0,0,0.5) 94%, rgba(0,0,0,0.06) 100%)",
+            WebkitMaskImage: "linear-gradient(to bottom, #000 88%, rgba(0,0,0,0.5) 94%, rgba(0,0,0,0.06) 100%)",
+          }}
+        >
           <Image
             src={bgNoBgImage}
-            alt="Background"
+            alt=""
             fill
-            className="object-contain object-[right_20%_bottom_30%] scale-65"
+            className="object-contain object-right-top opacity-[0.45]"
             priority
             sizes="100vw"
+          />
+        </div>
+        {/* Desktop: peak sits high on the right, slopes fade behind the statistics */}
+        <div
+          className="hidden md:block absolute right-0 top-[12%] w-[55%]"
+          style={{
+            aspectRatio: "1536 / 946",
+            maskImage: "linear-gradient(to bottom, #000 88%, rgba(0,0,0,0.5) 94%, rgba(0,0,0,0.06) 100%)",
+            WebkitMaskImage: "linear-gradient(to bottom, #000 88%, rgba(0,0,0,0.5) 94%, rgba(0,0,0,0.06) 100%)",
+          }}
+        >
+          <Image
+            src={bgNoBgImage}
+            alt=""
+            fill
+            className="object-contain object-right-top opacity-[0.5]"
+            priority
+            sizes="(min-width: 768px) 55vw, 100vw"
           />
         </div>
       </div>
       {/* Glass overlay for premium effect */}
       <div className="absolute inset-0 z-5 bg-white/5" />
-      {/* Canvas overlay for pixel animation */}
-      <canvas ref={canvasRef} className="absolute inset-0 z-10 block w-full h-full opacity-60 border-none outline-none pointer-events-none" />
     </div>
   );
 }

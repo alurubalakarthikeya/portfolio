@@ -97,7 +97,7 @@ export default async function ProjectDetailsPage({ params }: Params) {
   }
 
   return (
-    <main className="min-h-screen px-6 py-10 md:px-12 md:py-14">
+    <main className="page-scale min-h-screen px-6 py-10 md:px-12 md:py-14">
       <div className="mx-auto w-full max-w-6xl rounded-[2.6rem] border border-white/70 bg-white/32 backdrop-blur-xl shadow-[0_30px_70px_rgba(6,95,70,0.18)] overflow-hidden">
         <section className="relative p-6 md:p-10 lg:p-12">
           <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${project.accent}`} />

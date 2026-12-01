@@ -16,7 +16,7 @@ export default function MobileNav() {
   ];
 
   return (
-    <div className="fixed bottom-6 left-1/2 z-[999] w-auto" style={{ transform: 'translateX(-50%)' }}>
+    <div className="[zoom:0.9] fixed bottom-6 left-1/2 z-[999] w-auto" style={{ transform: 'translateX(-50%)' }}>
       <Image
         src={bush1}
         alt=""

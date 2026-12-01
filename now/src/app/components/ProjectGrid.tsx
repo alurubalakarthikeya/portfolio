@@ -708,7 +708,7 @@ export default function ProjectGrid() {
   const selectedScreenshot = activeProject ? screenshots[activeProject] : undefined;
 
   return (
-    <section id="projects" className="px-6 md:px-12 w-full max-w-7xl mx-auto scroll-mt-28">
+    <section id="projects" className="px-6 md:px-12 w-full max-w-[68rem] mx-auto scroll-mt-28">
       <div className="text-center mb-20">
         <h2 className="text-4xl sm:text-5xl md:text-7xl font-extrabold font-headline font-doto text-[var(--text-heading)] mb-6">
           Projects Made<span className="font-doto text-4xl sm:text-5xl md:text-7xl font-extrabold rubber-spin-dot inline-flex items-center justify-center w-[1em] h-[1em] leading-none align-middle text-[#10b981]">+</span>
